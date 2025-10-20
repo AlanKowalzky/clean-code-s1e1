@@ -30,6 +30,7 @@ const createNewTaskElement = (taskString) => {
 
     deleteButton.className = "delete";
     deleteButtonImg.src = './remove.svg';
+    deleteButtonImg.alt = 'Delete task';
     deleteButton.appendChild(deleteButtonImg);
 
 
