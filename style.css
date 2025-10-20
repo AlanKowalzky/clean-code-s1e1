@@ -1,3 +1,6 @@
+/* ==========================================================================
+   CSS Custom Properties
+   ========================================================================== */
 :root {
     --primary-color: #333;
     --background-color: #f8f8f8;
@@ -7,7 +10,9 @@
     --border-light: #eee;
 }
 
-/* Basic Style */
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
 body {
     background-color: var(--background-color);
     color: var(--primary-color);
@@ -65,6 +70,10 @@ button {
 button:hover {
     color: #3a3A3a;
 }
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
 /* Heading */
 h3,
 label[for='new-task'] {
@@ -92,7 +101,7 @@ input[type="text"]:focus {
     color: var(--primary-color);
 }
 
-/* New Task */
+/* Add Task Form */
 label[for='new-task'] {
     display: block;
     margin: 0 0 20px;
@@ -101,7 +110,7 @@ input#new-task {
     width: 318px;
 }
 
-/* Task list */
+/* Task List */
 li {
     overflow: hidden;
     padding: 20px 0;
@@ -136,13 +145,13 @@ button.delete img:hover {
     transform: rotateZ(0);
 }
 
-/* Completed */
+/* Completed Tasks */
 ul#completed-tasks label {
     text-decoration: line-through;
     color: var(--text-color);
 }
 
-/* Edit Task */
+/* Task Edit Mode */
 ul li input[type=text] {
     display: none;
 }
