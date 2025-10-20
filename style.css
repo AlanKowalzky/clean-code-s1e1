@@ -75,6 +75,15 @@ button:hover {
    ========================================================================== */
 
 /* Heading */
+h1 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 24px;
+    text-align: center;
+    margin: 20px 0;
+    text-transform: uppercase;
+}
+
 h3,
 label[for='new-task'] {
     color: var(--primary-color);
