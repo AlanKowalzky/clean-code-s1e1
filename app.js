@@ -1,25 +1,15 @@
-//Document is the DOM can be accessed in the console with document.window.
-// Tree is from the top, html, body, p etc.
-
-//Problem: User interaction does not provide the correct results.
-//Solution: Add interactivity so the user can manage daily tasks.
-//Break things down into smaller steps and take each step at a time.
-
-
-// Event handling, user interaction is what starts the code execution.
-
 const taskInput = document.getElementById("new-task");
 const addButton = document.getElementsByTagName("button")[0];
 const incompleteTaskHolder = document.getElementById("incompleteTasks");
 const completedTasksHolder = document.getElementById("completed-tasks");
 
 
-//New task list item
+
 const createNewTaskElement = (taskString) => {
 
     const listItem = document.createElement("li");
 
-    //input (checkbox)
+
     const checkBox = document.createElement("input");
     const label = document.createElement("label");
     const editInput = document.createElement("input");
@@ -30,7 +20,7 @@ const createNewTaskElement = (taskString) => {
     label.innerText = taskString;
     label.className = 'task';
 
-    //Each elements, needs appending
+
     checkBox.type = "checkbox";
     editInput.type = "text";
     editInput.className = "task";
@@ -43,7 +33,7 @@ const createNewTaskElement = (taskString) => {
     deleteButton.appendChild(deleteButtonImg);
 
 
-    //and appending.
+
     listItem.appendChild(checkBox);
     listItem.appendChild(label);
     listItem.appendChild(editInput);
@@ -64,8 +54,6 @@ const addTask = () => {
 
     taskInput.value = "";
 };
-
-//Edit an existing task.
 
 const editTask = function() {
     console.log("Edit Task...");
@@ -89,7 +77,7 @@ const editTask = function() {
 };
 
 
-//Delete task.
+
 const deleteTask = function() {
     console.log("Delete Task...");
 
@@ -99,7 +87,7 @@ const deleteTask = function() {
 };
 
 
-//Mark task completed
+
 const taskCompleted = function() {
     console.log("Complete Task...");
 
@@ -123,10 +111,7 @@ const ajaxRequest = () => {
     console.log("AJAX Request");
 };
 
-//The glue to hold it all together.
 
-
-//Set the click handler to the addTask function.
 addButton.onclick=addTask;
 addButton.addEventListener("click",addTask);
 addButton.addEventListener("click",ajaxRequest);
@@ -144,28 +129,22 @@ const bindTaskEvents = (taskListItem, checkBoxEventHandler) => {
     checkBox.onchange = checkBoxEventHandler;
 };
 
-//cycle over incompleteTaskHolder ul list items
-//for each list item
+
 for (var i=0; i<incompleteTaskHolder.children.length;i++){
 
-    //bind events to list items chldren(tasksCompleted)
+
     bindTaskEvents(incompleteTaskHolder.children[i],taskCompleted);
 }
 
 
 
 
-//cycle over completedTasksHolder ul list items
+
 for (var i=0; i<completedTasksHolder.children.length;i++){
-    //bind events to list items chldren(tasksIncompleted)
+
     bindTaskEvents(completedTasksHolder.children[i],taskIncomplete);
 }
 
 
 
 
-// Issues with usability don't get seen until they are in front of a human tester.
-
-//prevent creation of empty tasks.
-
-//Change edit to save when you are in edit mode.
