@@ -51,6 +51,7 @@
 .task-delete-button {
   outline: none;
 }
+
 .add-task-button,
 .task-edit-button,
 .task-delete-button {
@@ -62,6 +63,7 @@
   font-family: Lato, sans-serif;
   cursor: pointer;
 }
+
 .add-task-button:hover,
 .task-edit-button:hover,
 .task-delete-button:hover {
@@ -78,6 +80,7 @@
   margin: 0;
   text-transform: uppercase;
 }
+
 .add-task-input,
 .task-edit-input {
   margin: 0;
@@ -91,6 +94,7 @@
   font-family: Lato, sans-serif;
   color: #888;
 }
+
 .add-task-input:focus,
 .task-edit-input:focus {
   color: #333;
