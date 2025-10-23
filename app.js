@@ -9,7 +9,7 @@
 // Event handling, user interaction is what starts the code execution.
 
 var taskInput=document.getElementById("new-task");//Add a new task.
-var addButton=document.querySelector(".add-task-button");
+var addButton=document.querySelector(".add-task__button");
 var incompleteTaskHolder=document.getElementById("incomplete-tasks");
 var completedTasksHolder=document.getElementById("completed-tasks");
 
@@ -33,18 +33,19 @@ var createNewTaskElement=function(taskString){
     var deleteButtonImg=document.createElement("img");//delete button image
 
     label.innerText=taskString;
-    label.className='task-label';
+    label.className='task-item__label';
 
     //Each elements, needs appending
     checkBox.type="checkbox";
     editInput.type="text";
-    editInput.className="task-edit-input";
+    editInput.className="task-item__input";
 
     editButton.innerText="Edit"; //innerText encodes special characters, HTML does not.
-    editButton.className="task-edit-button";
+    editButton.className="task-item__edit-button";
 
-    deleteButton.className="task-delete-button";
+    deleteButton.className="task-item__delete-button";
     deleteButtonImg.src='./remove.svg';
+    deleteButtonImg.className='task-item__delete-icon';
     deleteButtonImg.alt='Delete task';
     deleteButton.appendChild(deleteButtonImg);
 
@@ -85,7 +86,7 @@ var editTask=function(){
 
     var editInput=listItem.querySelector('input[type=text]');
     var label=listItem.querySelector("label");
-    var editBtn=listItem.querySelector(".task-edit-button");
+    var editBtn=listItem.querySelector(".task-item__edit-button");
     var containsClass=listItem.classList.contains("task-item--edit-mode");
     //If class of the parent is .editmode
     if(containsClass){
@@ -157,8 +158,8 @@ var bindTaskEvents=function(taskListItem,checkBoxEventHandler){
     console.log("bind list item events");
 //select ListItems children
     var checkBox=taskListItem.querySelector("input[type=checkbox]");
-    var editButton=taskListItem.querySelector(".task-edit-button");
-    var deleteButton=taskListItem.querySelector(".task-delete-button");
+    var editButton=taskListItem.querySelector(".task-item__edit-button");
+    var deleteButton=taskListItem.querySelector(".task-item__delete-button");
 
 
     //Bind editTask to edit button.
